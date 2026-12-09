@@ -1,10 +1,10 @@
 const sidebar = document.querySelector('#site-sidebar');
 const pageMain = document.querySelector('.page-main');
 let sidebarLoaded = false;
-let certificateScrollPosition = 0;
 let navigationController;
 let sectionTrackingFrame = 0;
 let revealObserver;
+let projectDialog;
 
 function applyTheme(theme) {
   const isDark = theme === 'dark';
@@ -148,10 +148,146 @@ function observeSectionEntrances() {
   });
 }
 
-function moveLightboxesToBody(container) {
-  container.querySelectorAll('.lightbox').forEach((lightbox) => {
-    document.body.append(lightbox);
+function createProjectDialog() {
+  if (projectDialog) {
+    return projectDialog;
+  }
+
+  projectDialog = document.createElement('dialog');
+  projectDialog.className = 'project-dialog';
+  projectDialog.setAttribute('aria-labelledby', 'project-dialog-title');
+
+  const content = document.createElement('div');
+  content.className = 'project-dialog-content';
+
+  const closeButton = document.createElement('button');
+  closeButton.className = 'project-dialog-close';
+  closeButton.type = 'button';
+  closeButton.setAttribute('aria-label', 'Close project details');
+  closeButton.textContent = '×';
+
+  projectDialog.append(closeButton, content);
+  projectDialog.addEventListener('click', (event) => {
+    if (event.target === projectDialog || event.target.closest('.project-dialog-close')) {
+      projectDialog.close();
+    }
   });
+  document.body.append(projectDialog);
+
+  return projectDialog;
+}
+
+function prepareProjectCards(container) {
+  const imagePreviews = new Map(
+    [...container.querySelectorAll('.lightbox')].map((lightbox) => [
+      `#${lightbox.id}`,
+      lightbox.querySelector('img')
+    ])
+  );
+
+  container.querySelectorAll('.project-item').forEach((project) => {
+    const heading = project.querySelector('.project-heading');
+    const title = heading?.querySelector('strong');
+    const context = heading?.querySelector('.project-context');
+    const description = project.querySelector(':scope > span');
+    const stack = project.querySelector('.project-stack');
+
+    if (!title || !description || !stack || project.querySelector('.project-card-trigger')) {
+      return;
+    }
+
+    const imageLink = project.querySelector('.project-actions a[href^="#"]');
+    const image = imageLink ? imagePreviews.get(imageLink.getAttribute('href')) : null;
+    const trigger = document.createElement('button');
+    trigger.className = 'project-card-trigger';
+    trigger.type = 'button';
+    trigger.setAttribute('aria-haspopup', 'dialog');
+
+    const thumbnail = document.createElement('span');
+    thumbnail.className = 'project-thumbnail';
+    if (image) {
+      const thumbnailImage = image.cloneNode();
+      thumbnailImage.dataset.fullAlt = image.alt;
+      thumbnailImage.alt = '';
+      thumbnailImage.loading = 'lazy';
+      thumbnail.append(thumbnailImage);
+    } else {
+      const placeholder = document.createElement('span');
+      placeholder.className = 'project-thumbnail-placeholder';
+      placeholder.textContent = title.textContent.trim();
+      thumbnail.append(placeholder);
+    }
+
+    const cardCopy = document.createElement('span');
+    cardCopy.className = 'project-card-copy';
+    if (context) {
+      cardCopy.append(context);
+    }
+    cardCopy.append(title);
+
+    const summary = document.createElement('span');
+    summary.className = 'project-summary';
+    const descriptionText = description.textContent.trim();
+    summary.textContent = descriptionText.length > 145
+      ? `${descriptionText.slice(0, 142).trimEnd()}…`
+      : descriptionText;
+    cardCopy.append(summary);
+
+    const prompt = document.createElement('span');
+    prompt.className = 'project-card-prompt';
+    prompt.textContent = 'View project details';
+    cardCopy.append(prompt);
+    trigger.append(thumbnail, cardCopy);
+
+    const details = document.createElement('div');
+    details.className = 'project-details';
+    details.hidden = true;
+    details.append(description, stack);
+    project.replaceChildren(trigger, details);
+  });
+
+  container.querySelectorAll('.lightbox').forEach((lightbox) => lightbox.remove());
+}
+
+function openProjectDialog(trigger) {
+  const project = trigger.closest('.project-item');
+  const dialog = createProjectDialog();
+  const content = dialog.querySelector('.project-dialog-content');
+  const title = project.querySelector('.project-card-copy > strong');
+  const context = project.querySelector('.project-context');
+  const thumbnailImage = project.querySelector('.project-thumbnail img');
+  const details = project.querySelector('.project-details');
+
+  content.replaceChildren();
+
+  const heading = document.createElement('div');
+  heading.className = 'project-dialog-heading';
+  if (context) {
+    const contextCopy = document.createElement('p');
+    contextCopy.className = 'project-context';
+    contextCopy.textContent = context.textContent;
+    heading.append(contextCopy);
+  }
+
+  const dialogTitle = document.createElement('h2');
+  dialogTitle.id = 'project-dialog-title';
+  dialogTitle.textContent = title.textContent;
+  heading.append(dialogTitle);
+  content.append(heading);
+
+  if (thumbnailImage) {
+    const fullImage = thumbnailImage.cloneNode();
+    fullImage.alt = thumbnailImage.dataset.fullAlt || title.textContent;
+    fullImage.removeAttribute('loading');
+    fullImage.className = 'project-dialog-image';
+    content.append(fullImage);
+  }
+
+  const fullDetails = details.cloneNode(true);
+  fullDetails.hidden = false;
+  fullDetails.className = 'project-dialog-details';
+  content.append(fullDetails);
+  dialog.showModal();
 }
 
 function updatePageContent(nextMain, nextTitle, nextDescription) {
@@ -159,7 +295,7 @@ function updatePageContent(nextMain, nextTitle, nextDescription) {
   pageMain.classList.remove('is-entering');
   void pageMain.offsetWidth;
   pageMain.innerHTML = nextMain.innerHTML;
-  moveLightboxesToBody(pageMain);
+  prepareProjectCards(pageMain);
   pageMain.classList.add('is-entering');
   document.title = nextTitle;
 
@@ -250,6 +386,12 @@ document.addEventListener('click', (event) => {
     return;
   }
 
+  const projectTrigger = event.target.closest('.project-card-trigger');
+  if (projectTrigger) {
+    openProjectDialog(projectTrigger);
+    return;
+  }
+
   const link = event.target.closest('a');
   if (!link) {
     return;
@@ -266,22 +408,6 @@ document.addEventListener('click', (event) => {
     setMenuOpen(false);
   }
 
-  const lightboxTrigger = link.matches('.project-actions a[href^="#certificate-"]');
-  const lightboxClose = link.matches('.lightbox-backdrop, .lightbox-close');
-  if (lightboxTrigger) {
-    event.preventDefault();
-    certificateScrollPosition = window.scrollY;
-    document.querySelector(link.getAttribute('href'))?.classList.add('is-open');
-    return;
-  }
-
-  if (lightboxClose) {
-    event.preventDefault();
-    link.closest('.lightbox')?.classList.remove('is-open');
-    window.scrollTo(0, certificateScrollPosition);
-    return;
-  }
-
   if (!sidebarLoaded || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute('download')) {
     return;
   }
@@ -296,6 +422,11 @@ document.addEventListener('click', (event) => {
 });
 
 document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && projectDialog?.open) {
+    projectDialog.close();
+    return;
+  }
+
   const menuContainer = sidebar.querySelector('.sidebar');
   if (!menuContainer?.classList.contains('is-menu-open')) {
     return;
@@ -339,7 +470,7 @@ window.addEventListener('resize', () => {
   scheduleActiveSectionUpdate();
 });
 
-moveLightboxesToBody(document);
+prepareProjectCards(document);
 applyTheme(localStorage.getItem('portfolio-theme') || 'dark');
 observeSectionEntrances();
 loadSidebar();
