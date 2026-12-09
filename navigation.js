@@ -143,8 +143,11 @@ function observeSectionEntrances() {
     });
   }, { rootMargin: '0px 0px -12% 0px' });
 
-  document.querySelectorAll('.about-section, .portfolio-section').forEach((section) => {
-    revealObserver.observe(section);
+  document.querySelectorAll(
+    '.about-section, .portfolio-section, .timeline-item, .project-item, .stack-groups > article, .contact-row'
+  ).forEach((target) => {
+    target.classList.add('scroll-reveal');
+    revealObserver.observe(target);
   });
 }
 

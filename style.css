@@ -90,6 +90,17 @@
   }
 }
 
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 520ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -369,6 +380,10 @@ h3 {
   border: 1px solid var(--line);
   border-radius: 12px;
   transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.project-item.scroll-reveal {
+  transition: opacity 520ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 
 .project-item:hover {
@@ -1544,11 +1559,6 @@ h3 {
 .inner-page .tags span:hover {
   border-color: var(--accent);
   transform: translateY(-2px);
-}
-
-.about-section.is-visible,
-.portfolio-section.is-visible {
-  animation: content-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .contact-details {
