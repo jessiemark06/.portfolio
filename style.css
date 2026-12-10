@@ -874,10 +874,32 @@ h3 {
   left: 2px;
   width: 14px;
   height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: var(--panel);
   border-radius: 50%;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
   transition: transform 160ms ease, background 160ms ease;
+}
+
+.theme-toggle svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.theme-toggle .moon-icon,
+.theme-toggle[aria-pressed="true"] .sun-icon {
+  display: none;
+}
+
+.theme-toggle[aria-pressed="true"] .moon-icon {
+  display: block;
 }
 
 .theme-toggle[aria-pressed="true"] {
