@@ -907,6 +907,10 @@ h3 {
   border-color: var(--accent);
 }
 
+.theme-toggle:not([aria-pressed="true"]) {
+  border-color: var(--muted);
+}
+
 .theme-toggle[aria-pressed="true"] span {
   background: var(--accent-contrast);
   transform: translateX(14px);
