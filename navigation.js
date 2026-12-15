@@ -151,6 +151,83 @@ function observeSectionEntrances() {
   });
 }
 
+function prepareTimeline(container) {
+  container.querySelectorAll('.timeline-card').forEach((card) => {
+    if (card.dataset.revealReady) {
+      return;
+    }
+
+    card.dataset.revealReady = 'true';
+    const timelineItem = card.closest('.timeline-item');
+    const timelineSection = card.closest('.portfolio-section');
+    let previewed = false;
+    let pointerPreview = false;
+
+    const setCardOpen = (isOpen) => {
+      card.open = isOpen;
+      timelineItem?.classList.toggle('is-expanded', isOpen);
+      timelineSection?.classList.toggle(
+        'has-open-timeline',
+        Boolean(timelineSection.querySelector('.timeline-card[open]'))
+      );
+    };
+
+    const showPreview = () => {
+      if (!card.open) {
+        setCardOpen(true);
+        previewed = true;
+      }
+    };
+
+    const closePreview = () => {
+      if (previewed && !card.matches(':focus-within')) {
+        setCardOpen(false);
+        previewed = false;
+      }
+    };
+
+    card.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
+        pointerPreview = true;
+        showPreview();
+      }
+    });
+    card.addEventListener('pointerleave', () => {
+      if (pointerPreview) {
+        pointerPreview = false;
+        if (previewed) {
+          setCardOpen(false);
+          previewed = false;
+        }
+      } else {
+        closePreview();
+      }
+    });
+    card.addEventListener('focusin', showPreview);
+    card.addEventListener('focusout', (event) => {
+      if (!card.contains(event.relatedTarget)) {
+        closePreview();
+      }
+    });
+    card.addEventListener('click', (event) => {
+      if (!event.target.closest('summary')) {
+        return;
+      }
+
+      event.preventDefault();
+      if (card.open && previewed) {
+        if (!pointerPreview) {
+          previewed = false;
+        }
+        return;
+      }
+
+      setCardOpen(!card.open);
+      previewed = false;
+    });
+  });
+}
+
 function createProjectDialog() {
   if (projectDialog) {
     return projectDialog;
@@ -299,6 +376,7 @@ function updatePageContent(nextMain, nextTitle, nextDescription) {
   void pageMain.offsetWidth;
   pageMain.innerHTML = nextMain.innerHTML;
   prepareProjectCards(pageMain);
+  prepareTimeline(pageMain);
   pageMain.classList.add('is-entering');
   document.title = nextTitle;
 
@@ -474,6 +552,7 @@ window.addEventListener('resize', () => {
 });
 
 prepareProjectCards(document);
+prepareTimeline(document);
 applyTheme(localStorage.getItem('portfolio-theme') || 'dark');
 observeSectionEntrances();
 loadSidebar();
