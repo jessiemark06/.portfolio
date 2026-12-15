@@ -1449,6 +1449,28 @@ h3 {
   transform: translateY(2px) rotate(225deg);
 }
 
+.inner-page .timeline-full-heading {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.inner-page .timeline-full-heading h3 {
+  margin: 0;
+  color: var(--heading);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.inner-page .timeline-full-heading time {
+  color: var(--nav-active);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 .inner-page .timeline-full {
   position: absolute;
   top: 50%;
