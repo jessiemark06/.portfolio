@@ -16,6 +16,57 @@ function applyTheme(theme) {
   });
 }
 
+function animateHeroTitle(container) {
+  const title = container.querySelector('#page-title');
+  const text = title?.querySelector('.hero-title-text');
+
+  if (!text || text.dataset.typed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  const fullText = text.textContent;
+  if (!fullText) {
+    return;
+  }
+
+  text.dataset.typed = 'true';
+  text.textContent = '';
+  title.classList.add('is-typing');
+
+  let visibleCharacters = 0;
+  let direction = 1;
+  const typeNextCharacter = () => {
+    if (!title.isConnected) {
+      return;
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      text.textContent = fullText;
+      title.classList.remove('is-typing');
+      return;
+    }
+
+    if (direction > 0 && visibleCharacters === fullText.length) {
+      direction = -1;
+      window.setTimeout(typeNextCharacter, 1200);
+      return;
+    }
+
+    if (direction < 0 && visibleCharacters === 0) {
+      direction = 1;
+      window.setTimeout(typeNextCharacter, 450);
+      return;
+    }
+
+    visibleCharacters += direction;
+    text.textContent = fullText.slice(0, visibleCharacters);
+
+    window.setTimeout(typeNextCharacter, direction > 0 ? 80 : 45);
+  };
+
+  window.setTimeout(typeNextCharacter, 120);
+}
+
 function updateMenuAccessibility() {
   const menuContainer = sidebar.querySelector('.sidebar');
   const menuToggle = sidebar.querySelector('.menu-toggle');
@@ -164,6 +215,15 @@ function prepareTimeline(container) {
     let pointerPreview = false;
 
     const setCardOpen = (isOpen) => {
+      if (isOpen) {
+        timelineSection?.querySelectorAll('.timeline-card[open]').forEach((openCard) => {
+          if (openCard !== card) {
+            openCard.open = false;
+            openCard.closest('.timeline-item')?.classList.remove('is-expanded');
+          }
+        });
+      }
+
       card.open = isOpen;
       timelineItem?.classList.toggle('is-expanded', isOpen);
       timelineSection?.classList.toggle(
@@ -377,6 +437,7 @@ function updatePageContent(nextMain, nextTitle, nextDescription) {
   pageMain.innerHTML = nextMain.innerHTML;
   prepareProjectCards(pageMain);
   prepareTimeline(pageMain);
+  animateHeroTitle(pageMain);
   pageMain.classList.add('is-entering');
   document.title = nextTitle;
 
@@ -462,7 +523,6 @@ document.addEventListener('click', (event) => {
   const themeToggle = event.target.closest('.theme-toggle');
   if (themeToggle) {
     const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('portfolio-theme', nextTheme);
     applyTheme(nextTheme);
     return;
   }
@@ -553,6 +613,7 @@ window.addEventListener('resize', () => {
 
 prepareProjectCards(document);
 prepareTimeline(document);
-applyTheme(localStorage.getItem('portfolio-theme') || 'dark');
+animateHeroTitle(document);
+applyTheme('dark');
 observeSectionEntrances();
 loadSidebar();
