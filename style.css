@@ -821,6 +821,7 @@ h3 {
 }
 
 .side-nav a {
+  position: relative;
   display: flex;
   flex: 1 1 0;
   max-width: 96px;
@@ -834,12 +835,39 @@ h3 {
   font-size: 0.79rem;
   font-weight: 600;
   white-space: nowrap;
-  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+  transition: color 240ms ease, background-color 200ms ease, transform 180ms ease;
 }
 
-.side-nav a:hover,
+.side-nav a::after {
+  position: absolute;
+  right: 14px;
+  bottom: 3px;
+  left: 14px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 999px;
+  content: "";
+  opacity: 0;
+  transform: scaleX(0.6);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.side-nav a:hover {
+  color: var(--nav-active);
+  background: var(--nav-active-bg);
+}
+
 .side-nav a.active {
   color: var(--nav-active);
+  background: transparent;
+}
+
+.side-nav a.active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.side-nav a.active:hover {
   background: var(--nav-active-bg);
 }
 
@@ -2122,6 +2150,14 @@ h3 {
     justify-content: flex-start;
     padding: 0 14px;
     font-size: 0.92rem;
+  }
+
+  .nav-panel .side-nav a.active {
+    background: var(--nav-active-bg);
+  }
+
+  .nav-panel .side-nav a::after {
+    display: none;
   }
 
   .nav-panel .nav-tools {
