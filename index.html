@@ -14,14 +14,15 @@
   <script src="navigation.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="site-shell">
     <div id="site-sidebar" aria-busy="true"></div>
-    <main class="page-main">
+    <main class="page-main" id="main-content" tabindex="-1">
  
       <section class="home-hero" id="home" data-nav-section aria-labelledby="page-title">
         <div class="hero-content">
           <p class="hero-kicker">Hello, I'm Jessie Mark</p>
-          <h1 id="page-title" aria-label="Building Through Code"><span class="hero-title-text" aria-hidden="true">Building Through Code</span></h1>
+          <h1 id="page-title">Building Through Code</h1>
           <p class="hero-copy">Software Developer focused on creating responsive web apps and practical applications, from the first interface to the backend that powers it.</p>
           <div class="hero-actions">
             <a class="primary-link" href="#projects">Explore Projects <span aria-hidden="true">→</span></a>
@@ -60,6 +61,24 @@
         <p class="page-intro">A mix of hands-on development, collaborative projects, and independent work that continues to shape how I build for the web.</p>
         <div class="timeline">
           <article class="timeline-item">
+            <time class="timeline-date" datetime="2023-08">Aug 2023 – Sept 2026</time>
+            <details class="timeline-card">
+              <summary>
+                <h3>Freelance Web Developer</h3>
+                <span class="timeline-meta">Self-employed</span>
+                <span class="timeline-summary">Built websites and applications tailored to client needs.</span>
+                <span class="timeline-prompt" aria-hidden="true"></span>
+              </summary>
+              <div class="timeline-full">
+                <div class="timeline-full-heading">
+                  <h3>Freelance Web Developer</h3>
+                  <time datetime="2023-08">Aug 2023 – Sept 2026</time>
+                </div>
+                <ul><li>Developed websites, web applications, and prototypes based on client and project requirements.</li><li>Communicated with clients to understand their needs and made adjustments based on their feedback.</li><li>Continuously learned and applied new web development technologies while improving existing projects.</li></ul>
+              </div>
+            </details>
+          </article>
+          <article class="timeline-item">
             <time class="timeline-date" datetime="2026-02">Feb 2026 – May 2026</time>
             <details class="timeline-card">
               <summary>
@@ -95,24 +114,6 @@
               </div>
             </details>
           </article>
-          <article class="timeline-item">
-            <time class="timeline-date" datetime="2023-08">Aug 2023 – Sept 2026</time>
-            <details class="timeline-card">
-              <summary>
-                <h3>Freelance Web Developer</h3>
-                <span class="timeline-meta">Self-employed</span>
-                <span class="timeline-summary">Built websites and applications tailored to client needs.</span>
-                <span class="timeline-prompt" aria-hidden="true"></span>
-              </summary>
-              <div class="timeline-full">
-                <div class="timeline-full-heading">
-                  <h3>Freelance Web Developer</h3>
-                  <time datetime="2023-08">Aug 2023 – Sept 2026</time>
-                </div>
-                <ul><li>Developed websites, web applications, and prototypes based on client and project requirements.</li><li>Communicated with clients to understand their needs and made adjustments based on their feedback.</li><li>Continuously learned and applied new web development technologies while improving existing projects.</li></ul>
-              </div>
-            </details>
-          </article>
         </div>
       </section>
 
@@ -145,12 +146,45 @@
         <p class="eyebrow">Have a project in mind?</p>
         <h2 class="portfolio-section-title" id="contact-title">Let's work together.</h2>
         <p class="page-intro">I'm open to web/software development opportunities, collaborations, and conversations about building useful digital experiences. Reach out through any of the channels below.</p>
-        <div class="contact-details">
-          <div class="contact-row"><span>Email</span><a href="mailto:jmbaronda06@gmail.com">jmbaronda06@gmail.com</a></div>
-          <div class="contact-row"><span>GitHub</span><a href="https://github.com/jessiemark06" target="_blank" rel="noreferrer">github.com/jessiemark06 ↗</a></div>
-          <div class="contact-row"><span>LinkedIn</span><a href="https://www.linkedin.com/in/jessie-mark-baronda-596703365/" target="_blank" rel="noreferrer">Jessie Mark Baronda ↗</a></div>
-          <div class="contact-row"><span>Facebook</span><a href="https://www.facebook.com/jessie.mark.gualinbaronda.7" target="_blank" rel="noopener noreferrer">Jessie Mark Gualin Baronda ↗</a></div>
-          <div class="contact-row"><span>Location</span><strong>Cavite, Philippines</strong></div>
+        <div class="contact-cards">
+          <article class="contact-card" aria-labelledby="contact-social-title">
+            <p class="eyebrow">Connect</p>
+            <h3 id="contact-social-title">Find me online</h3>
+            <ul class="social-links">
+              <li><a href="https://github.com/jessiemark06" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="social-address">github.com/jessiemark06 <span aria-hidden="true">↗</span></span></a></li>
+              <li><a href="https://www.linkedin.com/in/jessie-mark-baronda-596703365/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="social-address">Jessie Mark Baronda <span aria-hidden="true">↗</span></span></a></li>
+              <li><a href="https://www.facebook.com/jessie.mark.gualinbaronda.7" target="_blank" rel="noopener noreferrer"><span>Facebook</span><span class="social-address">Jessie Mark Baronda <span aria-hidden="true">↗</span></span></a></li>
+            </ul>
+            <p class="contact-location"><span>Location</span><strong>Cavite, Philippines</strong></p>
+          </article>
+          <article class="contact-card" aria-labelledby="contact-form-title">
+            <p class="eyebrow">Direct email</p>
+            <h3 id="contact-form-title">Send a message</h3>
+            <form class="contact-form" id="contact-form" action="https://mail.google.com/mail/" method="get" target="_blank" rel="noopener" aria-describedby="contact-form-note">
+              <input type="hidden" name="view" value="cm">
+              <input type="hidden" name="fs" value="1">
+              <input type="hidden" name="to" value="jessiemarkbaronda06@gmail.com">
+              <input type="hidden" id="contact-body" name="body">
+              <div class="contact-field">
+                <label class="visually-hidden" for="contact-name">Full Name</label>
+                <input id="contact-name" type="text" placeholder="Full Name" autocomplete="name" maxlength="100" required>
+              </div>
+              <div class="contact-field">
+                <label class="visually-hidden" for="contact-email">Email</label>
+                <input id="contact-email" type="email" placeholder="Email" autocomplete="email" maxlength="254" required>
+              </div>
+              <div class="contact-field">
+                <label class="visually-hidden" for="contact-subject">Subject</label>
+                <input id="contact-subject" name="su" type="text" placeholder="Subject" maxlength="150" required>
+              </div>
+              <div class="contact-field">
+                <label class="visually-hidden" for="contact-message">Message</label>
+                <textarea id="contact-message" placeholder="Message" rows="5" maxlength="5000" required></textarea>
+              </div>
+              <button class="primary-link" type="submit">Send </button>
+            </form>
+            <p class="contact-form-note" id="contact-form-note">Gmail opens in a new tab with your details filled in. Google receives them to prepare the draft; review and click Send in Gmail. This portfolio does not receive or store your message.</p>
+          </article>
         </div>
       </section>
 

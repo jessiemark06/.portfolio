@@ -16,57 +16,6 @@ function applyTheme(theme) {
   });
 }
 
-function animateHeroTitle(container) {
-  const title = container.querySelector('#page-title');
-  const text = title?.querySelector('.hero-title-text');
-
-  if (!text || text.dataset.typed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    return;
-  }
-
-  const fullText = text.textContent;
-  if (!fullText) {
-    return;
-  }
-
-  text.dataset.typed = 'true';
-  text.textContent = '';
-  title.classList.add('is-typing');
-
-  let visibleCharacters = 0;
-  let direction = 1;
-  const typeNextCharacter = () => {
-    if (!title.isConnected) {
-      return;
-    }
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      text.textContent = fullText;
-      title.classList.remove('is-typing');
-      return;
-    }
-
-    if (direction > 0 && visibleCharacters === fullText.length) {
-      direction = -1;
-      window.setTimeout(typeNextCharacter, 1200);
-      return;
-    }
-
-    if (direction < 0 && visibleCharacters === 0) {
-      direction = 1;
-      window.setTimeout(typeNextCharacter, 450);
-      return;
-    }
-
-    visibleCharacters += direction;
-    text.textContent = fullText.slice(0, visibleCharacters);
-
-    window.setTimeout(typeNextCharacter, direction > 0 ? 80 : 45);
-  };
-
-  window.setTimeout(typeNextCharacter, 120);
-}
-
 function updateMenuAccessibility() {
   const menuContainer = sidebar.querySelector('.sidebar');
   const menuToggle = sidebar.querySelector('.menu-toggle');
@@ -195,7 +144,7 @@ function observeSectionEntrances() {
   }, { rootMargin: '0px 0px -12% 0px' });
 
   document.querySelectorAll(
-    '.about-section, .portfolio-section, .timeline-item, .project-item, .stack-groups > article, .contact-row'
+    '.about-section, .portfolio-section, .timeline-item, .project-item, .stack-groups > article, .contact-card'
   ).forEach((target) => {
     target.classList.add('scroll-reveal');
     revealObserver.observe(target);
@@ -437,7 +386,6 @@ function updatePageContent(nextMain, nextTitle, nextDescription) {
   pageMain.innerHTML = nextMain.innerHTML;
   prepareProjectCards(pageMain);
   prepareTimeline(pageMain);
-  animateHeroTitle(pageMain);
   pageMain.classList.add('is-entering');
   document.title = nextTitle;
 
@@ -562,6 +510,18 @@ document.addEventListener('click', (event) => {
   navigateTo(url);
 });
 
+document.addEventListener('submit', (event) => {
+  const form = event.target;
+  if (!(form instanceof HTMLFormElement) || form.id !== 'contact-form') {
+    return;
+  }
+
+  const name = form.querySelector('#contact-name').value.trim();
+  const email = form.querySelector('#contact-email').value.trim();
+  const message = form.querySelector('#contact-message').value.trim();
+  form.querySelector('#contact-body').value = `Name: ${name}\r\nEmail: ${email}\r\n\r\n${message}`;
+});
+
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && projectDialog?.open) {
     projectDialog.close();
@@ -613,7 +573,6 @@ window.addEventListener('resize', () => {
 
 prepareProjectCards(document);
 prepareTimeline(document);
-animateHeroTitle(document);
 applyTheme('dark');
 observeSectionEntrances();
 loadSidebar();
