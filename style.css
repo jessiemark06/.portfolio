@@ -6,19 +6,20 @@
   --panel-soft: #171820;
   --text: #f0f0f4;
   --muted: #a0a1ad;
-  --line: #292a34;
+  --line: #393a45;
+  --control-border: #70717c;
   --accent: #a78bfa;
   --blue: #a78bfa;
   --accent-contrast: #15111f;
   --heading: #f4f3f8;
   --body-muted: #adaeba;
-  --subtle: #777986;
+  --subtle: #82848f;
   --link: #d3d1de;
   --nav-text: #b9b8c3;
   --nav-active: #d0c2ff;
   --nav-active-bg: #211b32;
   --tag-bg: #171820;
-  --tag-border: #30313d;
+  --tag-border: #3e3f4a;
   --tag-text: #d2d1db;
   --availability-ring: #292238;
   --preview-bg: #121319;
@@ -30,20 +31,21 @@
   --panel: #ffffff;
   --panel-soft: #f4f7f5;
   --text: #202a27;
-  --muted: #697570;
-  --line: #e3e9e5;
+  --muted: #626f68;
+  --line: #c3cec7;
+  --control-border: #7b8981;
   --accent: #26735b;
   --blue: #26735b;
   --accent-contrast: #ffffff;
   --heading: #202a27;
-  --body-muted: #68756f;
-  --subtle: #87918b;
+  --body-muted: #626f68;
+  --subtle: #647169;
   --link: #35423b;
   --nav-text: #55615b;
   --nav-active: #225e49;
   --nav-active-bg: #edf5f0;
   --tag-bg: #f6f8f6;
-  --tag-border: #e5ebe6;
+  --tag-border: #bac6be;
   --tag-text: #4e5d55;
   --availability-ring: #e8f5ed;
   --preview-bg: #e2eee7;
@@ -395,7 +397,7 @@ h3 {
   min-width: 0;
   overflow: hidden;
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   border-radius: 12px;
   transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
@@ -1429,7 +1431,7 @@ body.menu-open #site-sidebar {
   position: relative;
   min-width: 0;
   background: var(--panel-soft);
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   border-radius: 12px;
   transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
@@ -1623,7 +1625,7 @@ body.menu-open #site-sidebar {
 
 .inner-page .project-item {
   background: var(--panel);
-  border-color: var(--line);
+  border-color: var(--control-border);
   border-radius: 14px;
 }
 
@@ -1929,7 +1931,7 @@ body.menu-open #site-sidebar {
   padding: 11px 12px;
   color: var(--text);
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   border-radius: 8px;
   font: inherit;
   font-size: 0.9rem;
@@ -2046,7 +2048,7 @@ body.menu-open #site-sidebar {
     padding: 0;
     color: var(--text);
     background: var(--panel-soft);
-    border: 1px solid var(--line);
+    border: 1px solid var(--control-border);
     border-radius: 10px;
     cursor: pointer;
   }
