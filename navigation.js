@@ -303,7 +303,39 @@ function prepareProjectCards(container) {
     } else {
       const placeholder = document.createElement('span');
       placeholder.className = 'project-thumbnail-placeholder';
-      placeholder.textContent = title.textContent.trim();
+      const projectCount = project.dataset.projectCount;
+      if (projectCount) {
+        placeholder.classList.add('project-thumbnail-stat');
+        placeholder.setAttribute('aria-hidden', 'true');
+
+        const count = document.createElement('strong');
+        count.textContent = projectCount;
+
+        const label = document.createElement('span');
+        label.textContent = 'Client projects';
+
+        const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        icon.classList.add('project-thumbnail-icon');
+        icon.setAttribute('viewBox', '0 0 64 64');
+        icon.setAttribute('aria-hidden', 'true');
+        icon.setAttribute('focusable', 'false');
+
+        [
+          ['rect', { class: 'project-thumbnail-icon-frame', x: '6', y: '9', width: '52', height: '43', rx: '5' }],
+          ['path', { class: 'project-thumbnail-icon-frame', d: 'M6 20h52' }],
+          ['circle', { class: 'project-thumbnail-icon-frame', cx: '13', cy: '15', r: '1' }],
+          ['path', { class: 'project-thumbnail-icon-detail', d: 'm26 29-5 4 5 4m12-8 5 4-5 4m-3-11-4 14' }],
+          ['path', { class: 'project-thumbnail-icon-detail', d: 'M24 52v5m16-5v5m-21 0h26' }]
+        ].forEach(([elementName, attributes]) => {
+          const element = document.createElementNS('http://www.w3.org/2000/svg', elementName);
+          Object.entries(attributes).forEach(([attribute, value]) => element.setAttribute(attribute, value));
+          icon.append(element);
+        });
+
+        placeholder.append(count, label, icon);
+      } else {
+        placeholder.textContent = title.textContent.trim();
+      }
       thumbnail.append(placeholder);
     }
 

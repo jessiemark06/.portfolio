@@ -458,6 +458,64 @@ h3 {
   text-align: center;
 }
 
+.project-thumbnail-stat {
+  position: relative;
+  align-content: center;
+  justify-items: start;
+  gap: 8px;
+  padding: clamp(24px, 7%, 44px);
+  overflow: hidden;
+  background: var(--panel-soft);
+  text-align: left;
+}
+
+.project-thumbnail-icon {
+  position: absolute;
+  top: 50%;
+  right: 12%;
+  width: 36%;
+  height: auto;
+  transform: translateY(-50%);
+}
+
+.project-thumbnail-icon-frame,
+.project-thumbnail-icon-detail {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.project-thumbnail-icon-frame {
+  stroke: color-mix(in srgb, var(--accent) 42%, var(--line));
+  stroke-width: 1.8;
+}
+
+.project-thumbnail-icon-detail {
+  stroke: var(--accent);
+  stroke-width: 2.4;
+}
+
+.project-thumbnail-stat strong,
+.project-thumbnail-stat span {
+  position: relative;
+  z-index: 1;
+}
+
+.project-thumbnail-stat strong {
+  color: var(--accent);
+  font-size: clamp(3.75rem, 9vw, 5.5rem);
+  letter-spacing: -0.08em;
+  line-height: 0.9;
+}
+
+.project-thumbnail-stat span {
+  color: var(--body-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .project-card-copy {
   display: grid;
   align-content: start;
