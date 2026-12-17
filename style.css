@@ -132,7 +132,7 @@ body {
   min-height: 100vh;
   color: var(--text);
   background: var(--bg);
-  font-family: "Inter", Arial, sans-serif;
+  font-family: "DM Sans", Arial, sans-serif;
   line-height: 1.6;
   overflow-x: hidden;
   transition: background-color 220ms ease, color 220ms ease;
@@ -200,9 +200,10 @@ textarea:focus-visible {
 .eyebrow {
   margin: 0 0 8px;
   color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -1047,10 +1048,6 @@ body.menu-open #site-sidebar {
 
 .portfolio-section {
   scroll-margin-top: var(--sticky-nav-height);
-  border-bottom: 1px solid var(--line);
-}
-
-#experience {
   border-top: 1px solid var(--line);
 }
 
@@ -1691,13 +1688,17 @@ body.menu-open #site-sidebar {
   width: fit-content;
   flex: 0 0 auto;
   margin: 0;
-  padding: 4px 9px;
-  color: var(--nav-active);
-  background: var(--nav-active-bg);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 700;
+  padding: 0;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
 .project-heading {
