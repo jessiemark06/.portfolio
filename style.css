@@ -129,7 +129,7 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--text);
-  background: var(--panel);
+  background: var(--bg);
   font-family: "Inter", Arial, sans-serif;
   line-height: 1.6;
   overflow-x: hidden;
@@ -753,7 +753,10 @@ h3 {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--panel);
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .sidebar {
@@ -971,7 +974,7 @@ h3 {
   min-height: 100vh;
   margin: 0;
   padding: 0 max(24px, calc((100% - 1120px) / 2)) 24px;
-  background: var(--panel);
+  background: var(--bg);
   transition: background-color 220ms ease, color 220ms ease;
 }
 
@@ -1059,6 +1062,18 @@ h3 {
   padding: 82px 0 54px;
 }
 
+.home-hero::before {
+  position: absolute;
+  top: 12%;
+  right: 0;
+  width: min(58vw, 680px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 10%, transparent), transparent 68%);
+  content: "";
+  pointer-events: none;
+}
+
 .hero-content {
   position: relative;
   z-index: 1;
@@ -1139,7 +1154,7 @@ h3 {
   max-width: 620px;
   margin: 0;
   color: var(--heading);
-  font-size: clamp(2.5rem, 4.7vw, 3.75rem);
+  font-size: clamp(2.7rem, 5vw, 4rem);
   font-weight: 700;
   letter-spacing: -0.055em;
   line-height: 1.08;
@@ -1226,9 +1241,9 @@ h3 {
 
 .about-section {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-  padding: 50px 0 58px;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 7vw, 88px);
+  padding: 58px 0 68px;
 }
 
 .section-heading .eyebrow {
@@ -1238,9 +1253,9 @@ h3 {
 .section-heading h2 {
   margin: 0;
   color: var(--heading);
-  font-size: 1.75rem;
+  font-size: clamp(1.75rem, 3vw, 2.15rem);
   font-weight: 600;
-  letter-spacing: 0;
+  letter-spacing: -0.04em;
   line-height: 1.25;
 }
 
@@ -1253,8 +1268,8 @@ h3 {
 }
 
 .about-copy {
-  max-width: 100%;
-  padding: 0;
+  max-width: 680px;
+  padding: 4px 0 0;
 }
 
 .education-entry {
@@ -1318,7 +1333,7 @@ h3 {
 }
 
 .inner-page {
-  padding: 54px 0 64px;
+  padding: 64px 0 72px;
 }
 
 .inner-page .eyebrow {
@@ -1602,7 +1617,7 @@ h3 {
 .inner-page .project-item {
   background: var(--panel);
   border-color: var(--line);
-  border-radius: 12px;
+  border-radius: 14px;
 }
 
 .project-context {
@@ -1613,7 +1628,7 @@ h3 {
   color: var(--nav-active);
   background: var(--nav-active-bg);
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 999px;
   font-size: 0.68rem;
   font-weight: 700;
 }
@@ -1812,7 +1827,7 @@ h3 {
   padding: 24px;
   background: var(--panel-soft);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 14px;
 }
 
 .contact-card > .eyebrow {
@@ -2063,7 +2078,6 @@ h3 {
     gap: 28px;
     padding: 24px 20px 28px;
     background: var(--panel);
-    background: color-mix(in srgb, var(--panel) 78%, transparent);
     border-right: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
     box-shadow: 24px 0 70px rgba(0, 0, 0, 0.2);
     backdrop-filter: blur(24px) saturate(150%);
